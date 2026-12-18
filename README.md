@@ -1,118 +1,92 @@
-# CropEye: APK para Android
+# CropEye: instalador para Android
 
-CropEye analiza la foto de una hoja y sugiere qué enfermedad tiene, con su confianza y una ficha de manejo. **Todo pasa dentro del teléfono:** no necesita internet, cuenta ni servidor.
+CropEye es una app para el **huerto casero**. Con la foto de una hoja sugiere qué enfermedad podría tener, con qué confianza, y muestra una ficha con qué hacer. También sirve para llevar el registro de tus plantas, riegos y cosechas.
 
-Es un prototipo de un proyecto de título de INACAP. **No reemplaza el diagnóstico de un agrónomo.**
+**El análisis ocurre dentro del teléfono, sin internet. La foto no sale del teléfono.**
+
+> **Es un prototipo académico**, hecho como proyecto de título en INACAP. Orienta, pero puede equivocarse. **No es un diagnóstico y no reemplaza a un agrónomo.** Antes de aplicar un tratamiento, consulta a un especialista.
 
 ## Descargar
 
-El APK está en **[Releases](../../releases)** porque pesa 781 MB (GitHub no acepta archivos de más de 100 MB dentro del repositorio).
+El instalador está en **[Releases](../../releases/latest)**: `CropEye-completo.apk`, de unos 785 MB. Pesa tanto porque lleva los modelos dentro.
 
-| Archivo | Tamaño | SHA-256 |
-|---|---|---|
-| `CropEye-completo.apk` | 781 MB (818.636.511 bytes) | `55789ac48ac5034c0af3c8485062a3d4648635606c9b68b48218ad30c1603e97` |
+Descarga directa: https://github.com/Bnjaaaaa/cropeye-apk/releases/latest/download/CropEye-completo.apk
 
-Comprobar la descarga: `sha256sum CropEye-completo.apk` (Linux, macOS o Git Bash) o `Get-FileHash CropEye-completo.apk` (PowerShell).
+SHA-256, para comprobar la descarga (también en `SHA256SUMS.txt`):
+`c5f6059688eefb6f66f699c9e03582ccb3216254c29180044ad07ce6dc3b7421`
 
 ## Requisitos
 
-- Android 7.0 o más nuevo (API 24). Probado en Android 15.
-- Procesador arm64 (casi todos los teléfonos actuales). El APK también trae versiones para arm de 32 bits y x86_64, pero no se probaron en un teléfono.
-- **Unos 2,5 GB libres:** el APK pesa 781 MB y, al abrir la app por primera vez, saca los modelos a su carpeta (~700 MB más).
-- **Memoria:** la app llega a usar ~1,9 GB de RAM al analizar. Se recomiendan 6 GB o más.
+- Android 7.0 o superior (API 24). No hay versión para iPhone.
+- Procesador arm64, como casi todos los teléfonos actuales.
+- Unos 2 GB de memoria (RAM) libre: la app usó hasta 1,9 GB en las pruebas.
+- Unos 2,5 GB de espacio: la primera vez que se abre, copia los modelos a su carpeta.
 
 ## Instalar
 
-1. Descarga `CropEye-completo.apk` en el teléfono, desde Releases.
-2. Ábrelo. Android pedirá permiso para instalar apps de origen desconocido: acéptalo solo para tu navegador o administrador de archivos.
-3. Abre CropEye. La primera vez tarda un poco más, porque copia los modelos que vienen dentro del APK.
+1. Descarga `CropEye-completo.apk` en el teléfono, desde [Releases](../../releases/latest).
+2. Ábrelo. Android pedirá permiso para instalar apps de origen desconocido: dáselo solo a tu navegador o administrador de archivos.
+3. Si Play Protect avisa, es porque la app no está en Google Play y lleva una firma de pruebas.
+4. Abre CropEye y acepta el permiso de la cámara.
 
-Desde un computador, con la depuración USB activada: `adb install CropEye-completo.apk`.
+Si ya tenías una versión anterior y la instalación falla, desinstálala primero. **Se borran las plantas y el historial guardados en el teléfono.**
 
-> El APK está firmado con una llave de depuración y usa el identificador `com.example.cropeye`: sirve para probar, pero no para publicarlo en Google Play. Si Play Protect avisa, es por eso.
+## Usar
 
-## Cómo se usa
+1. Toca **Analizar** y elige el cultivo. Es obligatorio.
+2. Saca la foto de una sola hoja, de cerca y con buena luz, o elige una de la galería.
+3. Mira el resultado: la enfermedad más probable, la confianza, las tres opciones y la ficha.
+4. Si quieres, guarda el análisis en una planta de **Mi huerto**.
 
-1. Toca la cámara y **elige el cultivo** (es obligatorio): tomate, papa, maíz, manzano o pimiento/ají.
-2. Saca una foto de una sola hoja, de cerca y con buena luz, o elígela de la galería.
-3. CropEye muestra la enfermedad más probable y su confianza. Si la confianza es menor a 60 % o el modelo no reconoce la enfermedad ("Otra"), marca el resultado como **poco confiable** y muestra las 3 opciones más probables.
-4. Desde el resultado puedes abrir la ficha de la enfermedad, responder "¿Acertó?" y guardar el análisis en una planta de **Mi huerto** (con riegos, racha de cuidados y línea de tiempo).
+Si la confianza es menor que 60 %, o el modelo no reconoce la enfermedad, la app lo dice: **"Resultado poco confiable"**. Si la foto no es una hoja, responde **"No parece una hoja"**.
 
-El historial, las plantas y los cuidados se guardan **solo en el teléfono**.
+**¿No tienes una hoja a mano?** En la cámara, elige el cultivo y toca **Fotos de prueba**. Son 67 fotos que el modelo no vio al entrenar, con el cultivo y la enfermedad real en el nombre, para comparar con el resultado. Hay enfermas y sanas de cada cultivo, fotos de celular, una enfermedad que el modelo no conoce (antracnosis de ají) y fotos que no son hojas. Están **elegidas** para mostrar la app: la mayoría acierta y algunas salen dudosas. No miden la exactitud; las cifras están más abajo.
 
-## Qué reconoce
+## Qué hace y qué no
 
-5 cultivos, con 25 enfermedades y la hoja sana de cada cultivo. Además, "Deficiencia de nutrientes" y "Otra" (enfermedad desconocida). Si la foto no es una hoja, responde "No parece una hoja".
-
-| Cultivo | Clases |
+| Hace | No hace |
 |---|---|
-| Tomate | Mancha bacteriana, Tizón temprano, Tizón tardío, Moho de la hoja, Mancha por Septoria, Ácaro de dos manchas, Mancha diana, Virus del mosaico, Virus del rizado amarillo, Sana |
-| Papa | Tizón temprano, Tizón tardío, Sana |
-| Maíz | Roya común, Mancha gris, Tizón norteño, Sana |
-| Manzano | Mancha por Alternaria, Sarna del manzano, Podredumbre negra, Virus del mosaico, Oídio, Roya, Sana |
-| Pimiento o ají | Mancha bacteriana, Mancha por Cercospora, Rizado de la hoja, Oídio, Sana |
+| Reconoce 5 cultivos: tomate, papa, maíz, manzano y pimiento o ají | No reconoce otros cultivos |
+| Distingue 30 clases: 25 problemas y la hoja sana de cada cultivo | No analiza tallos, frutos ni raíces |
+| Avisa cuando el resultado es dudoso | No asegura que el resultado sea correcto |
+| Muestra una ficha con síntomas y manejo, primero sin químicos | No receta productos ni dosis |
+| Analiza sin internet | No funciona en iPhone |
+| Con una cuenta opcional, respalda el resultado de cada análisis | No respalda las fotos ni las plantas del huerto |
 
-## Cómo funciona
-
-```
-foto + cultivo
-  → recorte central de la foto
-  → filtro "¿es hoja?" (ViT-S, 22 MB)            → si no: "No parece una hoja"
-  → 3 modelos fundacionales afinados, int8 (677 MB):
-      DINOv2-L, BioCLIP 2 y PlantCLEF (ViT-B), con LiteRT y XNNPACK
-  → promedio de probabilidades, temperatura 0,85
-  → solo compiten las clases del cultivo elegido (más "Otra")
-  → clase, confianza, ¿confiable? (≥ 0,60 y no gana "Otra"), top 3
-```
-
-Esta versión no muestra mapa de calor. El detalle técnico está en [`docs/PROTOTIPO_SIN_CONEXION.md`](docs/PROTOTIPO_SIN_CONEXION.md).
+Esta versión no muestra mapa de calor.
 
 ## Qué tan bien funciona
 
-Exactitud con el cultivo indicado, medida en el laptop con fotos que el modelo no vio al entrenar. En el teléfono el modelo da la misma clase en los 17 casos de control (ver [Pruebas](docs/PRUEBAS.md)).
+Medido con fotos que el modelo no vio al entrenar, con el cultivo indicado. La meta era una exactitud de 0,90 y un F1 de 0,85.
 
-| Prueba | Fotos | Exactitud |
-|---|---|---|
-| Pakistán, tomate de campo (externa) | 445 | 0,618 |
-| Tanzania, papa de campo (externa) | 470 | 0,926 |
-| PlantDoc, tomate y papa (externa) | 76 | 0,724 |
-| Maíz CD&S (externa) | 1.016 | 0,967 |
-| Maíz Pretoria (externa) | 1.059 | 0,582 |
-| Ají de celular (externa) | 813 | 0,959 |
-| Prueba de campo propia (`campo_v4`) | 1.387 | 0,952 |
+| Prueba | Fotos | Exactitud | F1 | ¿Cumple la meta? |
+|---|---|---|---|---|
+| Campo, 5 cultivos (propia) | 3.363 | 0,967 | 0,935 | Sí |
+| Maíz CD&S (externa) | 1.016 | 0,967 | 0,970 | Sí |
+| Ají de celular (externa) | 813 | 0,959 | 0,976 | Sí |
+| Papa de Tanzania (externa) | 470 | 0,926 | 0,961 | Sí |
+| PlantDoc, tomate y papa (externa) | 76 | 0,724 | 0,719 | **No** |
+| Tomate de Pakistán (externa) | 445 | 0,618 | 0,631 | **No** |
+| Maíz de Pretoria (externa) | 1.059 | 0,582 | 0,552 | **No** |
 
-- **Enfermedades desconocidas:** rechaza ("Otra" o poco confiable) el 66 % de 857 fotos de enfermedades que no conoce.
-- **Antracnosis de ají** (no es una clase): rechaza solo el 42 %; al resto lo llama sobre todo "Mancha por Cercospora".
+"Externa" quiere decir que las fotos son de otro origen. El modelo acierta entre 58 % y 97 %, según cuánto se parezca la foto a las de entrenamiento. No se ha probado con fotos propias de huertos de Chile ni con usuarios.
 
-## Límites conocidos
+Con enfermedades que no conoce: rechaza el 66 % en tomate y solo el 42 % de la antracnosis de ají.
 
-- Es más débil con fotos de campo difíciles: tomate de Pakistán (0,618) y maíz de Pretoria (0,582; confunde mucho con "tizón norteño").
-- Si eliges un cultivo equivocado, el resultado empeora.
-- El recorte central puede dejar fuera parte de la hoja: centra la hoja en la foto.
-- La Alternaria y el mosaico del manzano no tienen una prueba externa.
-- 12 fichas de enfermedades están marcadas **"sin revisar"**: tienen una fuente verificada cada una (extensiones agrícolas de EE. UU.), pero falta la revisión del equipo.
-- Sin mapa de calor.
+En un POCO X3 Pro tarda 2,7 segundos por foto (medido el 22-11-2026). La versión final se probó completa en ese teléfono el 18-12-2026: instalación en limpio, cuenta, respaldo, uso sin red y las 67 fotos de prueba ([docs/PRUEBAS.md](docs/PRUEBAS.md)).
 
-## Privacidad
+## Cuenta y privacidad
 
-- **Sin conexión:** el análisis no usa la red. Medido en el teléfono: la app no abrió conexiones ni envió bytes durante los análisis.
-- Las fotos, el historial y Mi huerto quedan solo en el teléfono.
-- **Permisos que declara el APK:**
-  - Cámara.
-  - Lectura de almacenamiento, para elegir una foto de la galería.
-  - Micrófono (`RECORD_AUDIO`): lo pide el complemento de cámara. La app no graba audio.
-  - Internet y estado de la red: solo para funciones opcionales que vienen apagadas (avisos de clima) o que no están en esta compilación (cuenta en un servidor). El análisis no los usa.
+- **La cuenta es opcional.** Sin ella, todo queda en el teléfono.
+- Con cuenta, el servidor guarda tu nombre, tu correo, tu región si la indicas y el resultado de cada análisis. **La foto no se envía.**
+- El servidor de este prototipo corre en un laboratorio académico que se apaga a las pocas horas. Si no responde, la app sigue analizando y respalda después.
+- Para eliminar tu cuenta, pídelo abriendo un *issue* en este repositorio, sin escribir tu contraseña: todavía no hay un botón en la app.
+- Los avisos de clima son opcionales y consultan el pronóstico en Open-Meteo con la comuna que elijas.
 
-## Documentos
+## Cómo funciona
 
-- [`docs/PRUEBAS.md`](docs/PRUEBAS.md): pruebas en un POCO X3 Pro (noviembre de 2026).
-- [`docs/PROTOTIPO_SIN_CONEXION.md`](docs/PROTOTIPO_SIN_CONEXION.md): cómo está hecho el modelo dentro del teléfono (estado al 15-11).
-- [`SHA256SUMS.txt`](SHA256SUMS.txt): suma de comprobación del APK.
+La app revisa primero si la foto es una hoja. Después la analizan tres modelos (DINOv2-L, BioCLIP 2 y PlantCLEF), se promedian sus respuestas y compiten solo las clases del cultivo elegido. Los modelos corren en el teléfono con LiteRT.
 
-## Versión
+## Autores
 
-- **App:** 1.0.0 (versionCode 1), compilada en release el 22-11-2026.
-- **Modelo:** `cropeye_v5_profesor` (12-11-2026).
-- Plataformas nativas: arm64-v8a, armeabi-v7a y x86_64. minSdk 24, targetSdk 36.
-
-El código fuente de la app y del modelo está en otros repositorios del proyecto: `cropeye-app` (Flutter) y `cropeye-ia` (entrenamiento y evaluación).
+Benjamín Contesso, Felipe Mardones y Esteban Gutiérrez. Proyecto de Título, INACAP, 2026.
